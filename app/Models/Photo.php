@@ -35,9 +35,9 @@ class Photo extends Model
 
     public static function topPhotos($limit = 3)
     {
-        return self::with('character:id')
+        return self::with('character:id,name')
             ->orderByDesc('view')
             ->take($limit)
-            ->get(['id', 'character_id', 'view']);
+            ->get(['id', 'character_id', 'caption', 'image_path', 'view']);
     }
 }

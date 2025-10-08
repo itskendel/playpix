@@ -14,13 +14,24 @@ class AdminPhoto extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $photos = Photo::paginate(7);
+        $search = $request->input('search');
 
-        return view('admin.photo.index', compact('photos'));
+        $photos = Photo::query()
+            ->when($search, function ($query, $search) {
+                $query->whereHas('character', function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%");
+                })
+                    ->orWhere('caption', 'like', "%{$search}%")
+                    ->orWhere('location', 'like', "%{$search}%");
+            })
+            ->orderByDesc('created_at')
+            ->paginate(7)
+            ->withQueryString();
+
+        return view('admin.photo.index', compact('photos', 'search'));
     }
-
     /**
      * Show the form for creating a new resource.
      */

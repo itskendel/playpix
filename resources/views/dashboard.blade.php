@@ -86,27 +86,24 @@
 
             <!-- Charts Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Line Chart -->
+                <!-- Line Chart : Overall Views -->
                 <div class="relative lg:col-span-3 flex flex-col rounded-xl bg-gray-800 text-white shadow-md">
                     <div
                         class="relative mx-4 mt-4 flex flex-col gap-4 overflow-hidden rounded-none bg-transparent bg-clip-border text-gray-700 shadow-none md:flex-row md:items-center">
                         <div class="w-max rounded-lg bg-gray-900 p-5 text-white">
+                            <!-- Line chart icon -->
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="h-6 w-6">
+                                stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3">
-                                </path>
+                                    d="M3 3v18h18M4 16l4-4 4 4 6-8 3 4" />
                             </svg>
                         </div>
                         <div>
-                            <h6
-                                class="block font-sans text-base font-semibold leading-relaxed tracking-normal text-white/80 antialiased">
-                                Line Chart
+                            <h6 class="text-base font-semibold leading-relaxed text-white/90">
+                                Overall Monthly Views
                             </h6>
-                            <p
-                                class="block max-w-sm font-sans text-sm font-normal leading-normal text-white/50 antialiased">
-                                Visualize your data in a simple way using the
-                                @material-tailwind/html chart plugin.
+                            <p class="text-sm text-white/60">
+                                Displays total view growth trends per month across all videos and photos.
                             </p>
                         </div>
                     </div>
@@ -115,27 +112,24 @@
                     </div>
                 </div>
 
-                <!-- Bar Chart : top artist -->
+                <!-- Bar Chart : Top Artists -->
                 <div class="relative flex flex-col rounded-xl bg-gray-800 text-white shadow-md">
                     <div
                         class="relative mx-4 mt-4 flex flex-col gap-4 overflow-hidden rounded-none bg-transparent bg-clip-border text-gray-700 shadow-none md:flex-row md:items-center">
                         <div class="w-max rounded-lg bg-gray-900 p-5 text-white">
+                            <!-- Users icon -->
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="h-6 w-6">
+                                stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3">
-                                </path>
+                                    d="M17 20h5v-1a4 4 0 00-3-3.87M9 20H4v-1a4 4 0 013-3.87M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
                             </svg>
                         </div>
                         <div>
-                            <h6
-                                class="block font-sans text-base font-semibold leading-relaxed tracking-normal text-white/80 antialiased">
-                                TOP 3 ARTIST
+                            <h6 class="text-base font-semibold leading-relaxed text-white/90">
+                                Top 3 Artists
                             </h6>
-                            <p
-                                class="block max-w-sm font-sans text-sm font-normal leading-normal text-white/50 antialiased">
-                                Visualize your data in a simple way using the
-                                @material-tailwind/html chart plugin.
+                            <p class="text-sm text-white/60">
+                                Highlights the most viewed artists based on combined video and photo views.
                             </p>
                         </div>
                     </div>
@@ -144,27 +138,24 @@
                     </div>
                 </div>
 
-                <!-- Pie Chart : top videos-->
+                <!-- Pie Chart : Top Videos -->
                 <div class="relative flex flex-col rounded-xl bg-gray-800 text-white shadow-md">
                     <div
                         class="relative mx-4 mt-4 flex flex-col gap-4 overflow-hidden rounded-none bg-transparent bg-clip-border text-gray-700 shadow-none md:flex-row md:items-center">
                         <div class="w-max rounded-lg bg-gray-900 p-5 text-white">
+                            <!-- Video play icon -->
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="h-6 w-6">
+                                stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3">
-                                </path>
+                                    d="M15 10l4.553 2.276a1 1 0 010 1.448L15 16M4 6h16v12H4z" />
                             </svg>
                         </div>
                         <div>
-                            <h6
-                                class="block font-sans text-base font-semibold leading-relaxed tracking-normal text-white/80 antialiased">
-                                Line Chart
+                            <h6 class="text-base font-semibold leading-relaxed text-white/90">
+                                Top Performing Videos
                             </h6>
-                            <p
-                                class="block max-w-sm font-sans text-sm font-normal leading-normal text-white/50 antialiased">
-                                Visualize your data in a simple way using the
-                                @material-tailwind/html chart plugin.
+                            <p class="text-sm text-white/60">
+                                Displays the top 3 most viewed videos in a percentage-based pie chart.
                             </p>
                         </div>
                     </div>
@@ -173,27 +164,24 @@
                     </div>
                 </div>
 
-                <!-- Donut Chart : top photos -->
+                <!-- Donut Chart : Top Photos -->
                 <div class="relative flex flex-col rounded-xl bg-gray-800 text-white shadow-md">
                     <div
                         class="relative mx-4 mt-4 flex flex-col gap-4 overflow-hidden rounded-none bg-transparent bg-clip-border text-gray-700 shadow-none md:flex-row md:items-center">
                         <div class="w-max rounded-lg bg-gray-900 p-5 text-white">
+                            <!-- Photo / camera icon -->
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor" aria-hidden="true" class="h-6 w-6">
+                                stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3">
-                                </path>
+                                    d="M3 8l3-3h12l3 3M4 8v10a2 2 0 002 2h12a2 2 0 002-2V8M9 13l2 2 4-4" />
                             </svg>
                         </div>
                         <div>
-                            <h6
-                                class="block font-sans text-base font-semibold leading-relaxed tracking-normal text-white/80 antialiased">
-                                Line Chart
+                            <h6 class="text-base font-semibold leading-relaxed text-white/90">
+                                Top Rated Photos
                             </h6>
-                            <p
-                                class="block max-w-sm font-sans text-sm font-normal leading-normal text-white/50 antialiased">
-                                Visualize your data in a simple way using the
-                                @material-tailwind/html chart plugin.
+                            <p class="text-sm text-white/60">
+                                Shows the top 3 photos ranked by total views, represented as donut segments.
                             </p>
                         </div>
                     </div>
@@ -201,6 +189,7 @@
                         <div id="donut-chart"></div>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
@@ -263,7 +252,6 @@
 
             const topCharacters = @json($topCharacters->pluck('name'));
             const topViews = @json($topCharacters->pluck('videos_sum_view'));
-
             const barChartOptions = {
                 series: [{
                     name: "Top Character Views",
@@ -315,7 +303,6 @@
             // Pie Chart Configuration: Top 3 Videos
             const topVideos = @json($topVideos->pluck('name'));
             const topVideoViews = @json($topVideos->pluck('view'));
-
             const pieChartOptions = {
                 series: topVideoViews,
                 chart: {
@@ -341,9 +328,8 @@
             new ApexCharts(document.querySelector("#pie-chart"), pieChartOptions).render();
 
             // Donut Chart Configuration: Top 3 Photos
-            const topPhotos = @json($topPhotos->map(fn($p) => $p->character->name . ' (' . $p->view . ' views)'));
+            const topPhotos = @json($topPhotos->map(fn($p) => ($p->character->name ?? 'Unknown') . ' (' . $p->view . ' views)'));
             const topPhotoViews = @json($topPhotos->pluck('view'));
-
             const donutChartOptions = {
                 series: topPhotoViews,
                 chart: {

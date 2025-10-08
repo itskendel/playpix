@@ -29,7 +29,7 @@ class VideoFactory extends Factory
                 2 
             )),
             'length'              =>    $this->faker->time(),
-            'view'                =>    $this->faker->numberBetween(1, 1)    
+            'view'                =>    $this->faker->numberBetween(99, 1122)    
         ];
     }
 }

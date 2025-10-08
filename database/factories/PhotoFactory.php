@@ -23,7 +23,7 @@ class PhotoFactory extends Factory
             'image_path'   => "https://picsum.photos/640/480?random=" . $this->faker->unique()->numberBetween(1, 1000),
             'location'     => $this->faker->city(),
             'tags'         => implode(', ', $this->faker->words(3)),
-            'view'         =>    $this->faker->numberBetween(1, 1)
+            'view'         =>    $this->faker->numberBetween(99, 1122)
         ];
     }
 }

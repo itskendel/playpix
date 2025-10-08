@@ -106,7 +106,7 @@
                     <a href="{{ route('admin.video_management.index') }}" class="btn-black">
                         Cancel
                     </a>
-                    <button type="submit" class="btn-red">
+                    <button type="submit" class="btn-blue">
                         Update Video
                     </button>
                 </div>

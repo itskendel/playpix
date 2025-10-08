@@ -44,7 +44,7 @@
                             </div>
                             <div class="relative">
                                 <input type="file" name="profile_image" accept="image/*" 
-                                    class="input-text @error('profile_image') border-red-500 @enderror"
+                                    class="input-file @error('profile_image') border-red-500 @enderror"
                                     autocomplete="off">
                                 <input type="hidden" name="profile_path" value="{{ $cast->profile_path  }}">
                             </div>
@@ -143,7 +143,7 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="btn-red">
+                    <button type="submit" class="btn-blue">
                         Update Cast Member
                     </button>
                 </div>

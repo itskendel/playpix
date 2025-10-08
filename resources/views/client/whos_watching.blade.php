@@ -69,16 +69,15 @@
     </style>
 
     <div id="introScreen" class="intro-screen">
-        <h1 class="intro-logo font-heading zoom-in">PlayPix</h1>
+        <h1 class="intro-logo font-heading zoom-in">PLAYPIX</h1>
     </div>
 
-    <!-- Main Content (hidden initially) -->
     <div id="mainContent" class="opacity-0 pointer-events-none transition-opacity duration-700">
-        <main class="flex flex-col items-center justify-center min-h-[80vh] px-4 mt-20">
+        <main class="flex flex-col items-center justify-center min-h-[90vh] overflow-y-auto px-4 pt-20">
             <h2 class="text-5xl md:text-6xl font-heading mb-12">Who's watching?</h2>
 
             <!-- Profile Selection Grid -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:gap-8 gap-2 mb-12">
                 @foreach ($watchers as $i => $watcher)
                     <a href="{{ route('client.profile_select', $watcher->id) }}"
                         class="group flex flex-col items-center gap-4 cursor-pointer slide-up"
@@ -89,12 +88,12 @@
                                 class="w-full h-full object-cover bg-gray-800" />
                         </div>
                         <span
-                            class="text-gray-400 group-hover:text-white text-lg md:text-xl transition-colors">{{ $watcher->nickname }}</span>
+                            class="text-gray-400 group-hover:text-white text-lg md:text-xl transition-colors line-clamp-1">{{ $watcher->nickname }}</span>
                     </a>
                 @endforeach
 
                 <!-- Add Profile -->
-                <a href="#" class="group flex flex-col items-center gap-4 cursor-pointer slide-up"
+                <a href="{{ route('client.watcher.index') }}" class="group flex flex-col items-center gap-4 cursor-pointer slide-up"
                     style="animation-delay: {{ 0.1 + count($watchers) * 0.15 }}s">
                     <div
                         class="w-32 h-32 md:w-40 md:h-40 rounded-lg bg-transparent border-4 border-gray-600 group-hover:border-white transition-all duration-300 flex items-center justify-center">
@@ -116,11 +115,6 @@
                 MANAGE PROFILES
             </button>
         </main>
-
-        <!-- Footer -->
-        <footer class="text-center text-gray-500 text-sm pb-8 mt-12">
-            <p>© 2025 PlayPix, Inc.</p>
-        </footer>
     </div>
 
     <script>

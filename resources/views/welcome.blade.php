@@ -16,17 +16,7 @@
 
 <body class="bg-black text-white overflow-hidden">
     <main class="relative">
-        <header
-            class="fixed top-0 left-0 flex items-center lg:justify-around justify-between gap-2 w-full bg-black p-4">
-            <h1 class="text-5xl font-extrabold tracking-tight font-mono text-red-600">
-                PLAYPIX
-            </h1>
-
-            <nav class="inline-flex gap-2">
-                <a href="" class="text-xs text-white font-medium bg-red-600 hover:bg-red-700 px-4 py-2 rounded">Sign
-                    up</a>
-            </nav>
-        </header>
+        <x-client_navbar />
 
         <section class="h-screen content-center">
             <div class="text-center space-y-8">
@@ -48,6 +38,8 @@
                 </div>
             </div>
         </section>
+
+        <x-footer />
     </main>
 </body>
 

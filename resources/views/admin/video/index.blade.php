@@ -38,7 +38,7 @@
                         </button>
                     </div>
                 </div>
-                <a href="{{ route('admin.video_management.create') }}" class="btn-red text-nowrap">
+                <a href="{{ route('admin.video_management.create') }}" class="btn-blue text-nowrap">
                     Add Video
                 </a>
             </div>

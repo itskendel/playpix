@@ -26,12 +26,19 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
             'password'  => bcrypt('password'),
+            'role'  =>  'admin'
+        ]);
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'client@example.com',
+            'password'  => bcrypt('password')
         ]);
 
         User::factory(3)->create();
-        Character::factory(3)->create();
-        Video::factory(20)->create();
-        Photo::factory(30)->create();
+        Character::factory(55)->create();
+        Video::factory(230)->create();
+        Photo::factory(500)->create();
         Watcher::factory(10)->create();
         LikeVideo::factory(40)->create();
         ListVideo::factory(40)->create();

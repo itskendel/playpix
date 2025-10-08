@@ -39,7 +39,7 @@
                     </div>
                 </div>
                 <a href="{{ route('admin.cast_management.create') }}"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-nowrap text-white text-sm font-medium rounded-md hover:bg-red-700 transition-colors duration-300">
+                    class="btn-blue">
                     Add Cast
                 </a>
             </div>

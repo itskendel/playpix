@@ -39,7 +39,7 @@ class Client extends Controller
     {
         $video = Video::find($id);
         $video->increment('view');
-        $video->video_views->create([
+        $video->video_views()->create([
             'view'  =>  1
         ]);
 

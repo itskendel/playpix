@@ -24,9 +24,10 @@
             <div class="flex items-center gap-4">
                 <div class="w-full max-w-sm min-w-[200px] relative">
                     <div class="relative">
-                        <input
-                            class="w-full pr-11 h-10 pl-4 py-2 bg-gray-800 placeholder:text-gray-500 text-gray-200 text-sm border border-gray-700 rounded-md transition duration-300 ease focus:outline-none focus:border-red-600 hover:border-gray-600"
-                            placeholder="Search cast members..." />
+                        <form action="">
+                            <input type="search" name="search" autocomplete="off" class="input-text text-sm" placeholder="Search photo caption, location, tags.." />
+                        </form>
+
                         <button
                             class="absolute h-8 w-8 right-1 top-1 my-auto px-2 flex items-center hover:text-red-600 text-gray-400 rounded"
                             type="button">
@@ -38,7 +39,7 @@
                         </button>
                     </div>
                 </div>
-                <a href="{{ route('admin.photo_management.create') }}" class="btn-red text-nowrap">
+                <a href="{{ route('admin.photo_management.create') }}" class="btn-blue">
                     add photo
                 </a>
             </div>
@@ -117,7 +118,8 @@
                                                 d="M21.731 2.269a2.625 2.625 0 00-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 000-3.712zM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 00-1.32 2.214l-.8 2.685a.75.75 0 00.933.933l2.685-.8a5.25 5.25 0 002.214-1.32L19.513 8.2z" />
                                         </svg>
                                     </a>
-                                    <button x-data x-on:click="$dispatch('open-modal', 'delete_photo-{{ $photo->id }}')"
+                                    <button x-data
+                                        x-on:click="$dispatch('open-modal', 'delete_photo-{{ $photo->id }}')"
                                         class="text-gray-400 hover:text-red-500 transition-colors">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                                             class="w-5 h-5">
@@ -127,8 +129,7 @@
                                         </svg>
                                     </button>
 
-                                    <x-modal name="delete_photo-{{ $photo->id }}" :show="false"
-                                        maxWidth="md">
+                                    <x-modal name="delete_photo-{{ $photo->id }}" :show="false" maxWidth="md">
                                         <div class="p-6">
                                             <h2 class="text-xl font-bold text-white mb-2">Confirm Delete</h2>
                                             <p class="text-white/60 text-sm mb-6">Are you sure you want to permanently
@@ -141,7 +142,8 @@
                                                     Cancel
                                                 </button>
 
-                                                <form action="{{ route('admin.photo_management.destroy', $photo->id) }}"
+                                                <form
+                                                    action="{{ route('admin.photo_management.destroy', $photo->id) }}"
                                                     method="POST">
                                                     @csrf
                                                     @method('DELETE')

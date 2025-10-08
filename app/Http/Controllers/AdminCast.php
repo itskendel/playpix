@@ -14,7 +14,7 @@ class AdminCast extends Controller
      */
     public function index()
     {
-        $casts = Character::paginate(10);
+        $casts = Character::paginate(8);
 
         return view('admin.cast.index', compact('casts'));
     }
