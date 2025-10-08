@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Searchable;
 
 class Character extends Model
 {
     /** @use HasFactory<\Database\Factories\CharacterFactory> */
-    use HasFactory;
+    use HasFactory, Searchable;
 
     protected $fillable = [
         'name',
@@ -20,6 +21,11 @@ class Character extends Model
         'hobbies',
         'bestfriends'
     ];
+
+    public function toSearchableArray()
+    {
+        return $this->only(['name']);
+    }
 
     public function videos()
     {

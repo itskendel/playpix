@@ -25,7 +25,9 @@
                 <div class="w-full max-w-sm min-w-[200px] relative">
                     <div class="relative">
                         <form action="">
-                            <input type="search" name="search" autocomplete="off" class="input-text text-sm" placeholder="Search photo caption, location, tags.." />
+                            <input type="text" name="search" value="{{ request('search') ?? '' }}"
+                                autocomplete="off" class="input-text text-sm"
+                                placeholder="Search caption, location.." />
                         </form>
 
                         <button

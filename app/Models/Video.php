@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Searchable;
 
 class Video extends Model
 {
     /** @use HasFactory<\Database\Factories\VideoFactory> */
-    use HasFactory;
+    use HasFactory, Searchable;
 
     protected $fillable = [
         'character_id',
@@ -21,6 +22,11 @@ class Video extends Model
         'view',
         'length'
     ];
+
+    public function toSearchableArray()
+    {
+        return $this->only(['name', 'caption', 'location', 'tags']);
+    }
 
     public function character()
     {

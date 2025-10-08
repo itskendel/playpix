@@ -25,7 +25,7 @@
                 <div class="w-full max-w-sm min-w-[200px] relative">
                     <div class="relative">
                         <form action="">
-                            <input type="search" name="search" class="input-text text-sm" placeholder="Search cast members..." />
+                            <input type="text" name="search" value="{{ request('search') ?? '' }}" autocomplete="off"  class="input-text text-sm" placeholder="Search cast members..." />
                         </form>
                         <button
                             class="absolute h-8 w-8 right-1 top-1 my-auto px-2 flex items-center hover:text-red-600 text-gray-400 rounded"

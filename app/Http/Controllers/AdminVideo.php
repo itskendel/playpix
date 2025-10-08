@@ -14,9 +14,10 @@ class AdminVideo extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $videos = Video::paginate(7);
+        $search = $request->search;
+        $videos = $search ? Video::search($search)->paginate(7) : Video::paginate(7);;
 
         return view('admin.video.index', compact('videos'));
     }

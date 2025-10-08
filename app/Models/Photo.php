@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Searchable;
 
 class Photo extends Model
 {
     /** @use HasFactory<\Database\Factories\PhotoFactory> */
-    use HasFactory;
+    use HasFactory, Searchable;
 
     protected $fillable = [
         'character_id',
@@ -18,6 +19,11 @@ class Photo extends Model
         'tags',
         'view'
     ];
+
+    public function toSearchableArray()
+    {
+        return $this->only(['caption', 'location', 'tags']);
+    }
 
     public function character()
     {

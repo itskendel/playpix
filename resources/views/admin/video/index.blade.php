@@ -24,9 +24,10 @@
             <div class="flex items-center gap-4">
                 <div class="w-full max-w-sm min-w-[200px] relative">
                     <div class="relative">
-                        <input
-                            class="w-full pr-11 h-10 pl-4 py-2 bg-gray-800 placeholder:text-gray-500 text-gray-200 text-sm border border-gray-700 rounded-md transition duration-300 ease focus:outline-none focus:border-red-600 hover:border-gray-600"
-                            placeholder="Search cast members..." />
+                        <form action="">
+                            <input type="text" name="search" value="{{ request('search') ?? '' }}" autocomplete="off"
+                                class="input-text text-sm" placeholder="Search title, caption.." />
+                        </form>
                         <button
                             class="absolute h-8 w-8 right-1 top-1 my-auto px-2 flex items-center hover:text-red-600 text-gray-400 rounded"
                             type="button">
@@ -164,7 +165,7 @@
                 </tbody>
             </table>
 
-            @if ($videos->links())
+            @if ($videos->hasPages())
                 <div class="p-4">
                     {{ $videos->links() }}
                 </div>

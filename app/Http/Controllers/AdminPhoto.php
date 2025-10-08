@@ -17,20 +17,9 @@ class AdminPhoto extends Controller
     public function index(Request $request)
     {
         $search = $request->input('search');
+        $photos = $search ? Photo::search($search)->paginate(7) : Photo::paginate(7);
 
-        $photos = Photo::query()
-            ->when($search, function ($query, $search) {
-                $query->whereHas('character', function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%");
-                })
-                    ->orWhere('caption', 'like', "%{$search}%")
-                    ->orWhere('location', 'like', "%{$search}%");
-            })
-            ->orderByDesc('created_at')
-            ->paginate(7)
-            ->withQueryString();
-
-        return view('admin.photo.index', compact('photos', 'search'));
+        return view('admin.photo.index', compact('photos'));
     }
     /**
      * Show the form for creating a new resource.
