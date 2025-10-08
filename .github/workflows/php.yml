@@ -1,39 +1,47 @@
-name: PHP Composer
+name: Build and Deploy to Wasmer
 
 on:
   push:
-    branches: [ "master" ]
-  pull_request:
-    branches: [ "master" ]
-
-permissions:
-  contents: read
+    branches:
+      - master
 
 jobs:
-  build:
-
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Validate composer.json and composer.lock
-      run: composer validate --strict
+      # PHP setup
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, bcmath, intl, pdo_mysql
+          coverage: none
 
-    - name: Cache Composer packages
-      id: composer-cache
-      uses: actions/cache@v3
-      with:
-        path: vendor
-        key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-php-
+      # Node setup
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-    - name: Install dependencies
-      run: composer install --prefer-dist --no-progress
+      # Install dependencies and build
+      - name: Install & Build Laravel app
+        run: |
+          COMPOSER_ALLOW_SUPERUSER=1 composer install --ignore-platform-reqs --no-dev --optimize-autoloader
+          npm ci
+          npm run build
 
-    # Add a test script to composer.json, for instance: "test": "vendor/bin/phpunit"
-    # Docs: https://getcomposer.org/doc/articles/scripts.md
+      # Install Wasmer CLI
+      - name: Install Wasmer CLI
+        run: curl https://get.wasmer.io -sSfL | sh
+        env:
+          WASMER_TOKEN: ${{ secrets.WASMER_TOKEN }}
 
-    # - name: Run test suite
-    #   run: composer run-script test
+      # Deploy to Wasmer Edge
+      - name: Deploy to Wasmer
+        run: |
+          ~/.wasmer/bin/wasmer login --token ${{ secrets.WASMER_TOKEN }}
+          ~/.wasmer/bin/wasmer deploy --non-interactive
